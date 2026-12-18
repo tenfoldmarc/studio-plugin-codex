@@ -1,17 +1,17 @@
 # Creator Studio for Codex
 
-Current product version: **2.7.1**, matching the Claude edition. The exact source snapshot is recorded in
-`video-studio/upstream.json`.
-
-2.7.1 fixes punch-in zooms on sideways iPhone clips and audio/video drift across cuts. These are the same
-assembly changes released in Claude 2.7.1; the Codex installer, updater and separate settings remain in place.
-
 Film your clips, then ask Codex to edit them. Includes the existing editing engine, caption styles,
 effects, named editing styles, reference-video analysis and style recreation, video-to-carousel workflows,
 carousel rendering, and posting helpers. The video and carousel workflows are bundled together.
 
 For buyers of Creator Studio. Walkthrough and support: https://portal.tenfoldmarketing.com
 This edition runs locally in Codex desktop or Codex CLI. The Claude editions are separate products/repos.
+
+## The 33 effects from the Reel
+
+Version 2.8.0 adds 33 effects to the 46 existing choices. Ask to open the Studio Picker, then choose Effects and scroll to Video Mosaic. The next 33 cards, from Video Mosaic through Shortcut Keys, follow the video in order. The new social post version of Frame Break has its own entry. Existing picks still work.
+
+Try “Use Reel effect 05, Paper Rip, when I reveal the result” or “Use Depth Captions behind me on the first line.” You can supply your own stills for the galleries, tutorial and background. The Studio uses your footage for the edit. The silent preview clips only appear in the picker. The first use of these effects needs OpenCV. Some shots also need a subject cutout or a tracking point.
 
 ## Install once
 
