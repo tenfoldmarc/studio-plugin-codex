@@ -18,6 +18,8 @@ import sys
 import tempfile
 
 sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import release_notice  # noqa: E402
 PRODUCTS = {
     'video-studio': {'marketplace': 'creator-studio-codex', 'repo': 'tenfoldmarc/studio-plugin-codex',
                      'title': 'Creator Studio'},
@@ -154,6 +156,13 @@ def update_one(executable, product, install=False):
         raise UpdateError('Codex did not register the installed plugin.')
     action = 'INSTALLED' if before is None else ('DONE' if before != expected else 'CURRENT')
     print(f'STATUS update {action} {info["title"]} {before or "not installed"} -> {expected}', flush=True)
+    if action == 'DONE':
+        try:
+            note = read_json(source_root.parent / 'whats-new.json').get(expected)
+            if isinstance(note, str) and note.strip():
+                print('What changed. ' + ' '.join(note.split())[:200], flush=True)
+        except (UpdateError, AttributeError):
+            pass
     return before != expected
 
 
@@ -217,8 +226,7 @@ def check(state=None, force=False):
                 pass
         if as_tuple(latest) <= as_tuple(before):
             return f'STATUS update NONE ({PRODUCTS[product]["title"]} {before} is current)'
-        return (f'STATUS update AVAILABLE {PRODUCTS[product]["title"]} {before} -> {latest}. {note} '
-                'Offer the update once. If the user already requested an update, run it without asking again.')
+        return release_notice.available(before, latest, note)
     except (UpdateError, KeyError, TypeError, ValueError):
         return 'STATUS update SKIPPED (release check unavailable; continue with the installed version)'
 

@@ -1,6 +1,6 @@
 {
-  "version": "2.8.1",
+  "version": "2.8.2",
   "repository": "https://github.com/tenfoldmarc/studio-plugin",
-  "commit": "2d40b59ce68530afd394a5dca6d116c4c1f93182",
+  "commit": "9b4a7de0028002119fe284bc478e6714ab4e01c0",
   "manifest": "video-studio/.claude-plugin/plugin.json"
 }
